@@ -330,6 +330,7 @@ application of penetration testing methodologies.
             </div>
           </TerminalWindow>
         </div>
+        </div>
       </div>
     </div>
   );
