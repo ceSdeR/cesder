@@ -69,8 +69,8 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen pt-20 cyber-grid">
-      <div className="max-w-5xl mx-auto px-8 py-12 flex justify-center">
-        <div className="w-full max-w-4xl ml-8">
+      <div className="max-w-6xl mx-auto px-8 py-12 flex justify-center">
+        <div className="w-full max-w-4xl">
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-red-400 neon-red mb-4">

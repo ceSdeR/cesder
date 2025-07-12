@@ -170,7 +170,8 @@ export default function ChallengePage() {
 
   return (
     <div className="min-h-screen pt-20 cyber-grid">
-      <div className="max-w-6xl mx-auto px-4 py-12">
+      <div className="max-w-6xl mx-auto px-4 py-12 flex justify-center">
+        <div className="w-full max-w-5xl">
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-3xl md:text-5xl font-bold text-green-400 neon-green mb-4">
@@ -245,7 +246,7 @@ export default function ChallengePage() {
         {/* Challenge Component */}
         {renderChallenge()}
 
-
+        </div>
       </div>
     </div>
   );

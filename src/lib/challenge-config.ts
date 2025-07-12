@@ -59,7 +59,7 @@ class ChallengeObfuscator {
   static createMatcher(patterns: string[]): (input: string) => boolean {
     const obfuscatedPatterns = patterns.map(p => this.encode(p));
     return (input: string) => {
-      return obfuscatedPatterns.every(pattern => {
+      return obfuscatedPatterns.some(pattern => {
         const decoded = this.decode(pattern);
         return input.includes(decoded);
       });
@@ -294,12 +294,10 @@ export const VALIDATORS = {
 
   validateSQLI: (() => {
     const patterns = CHALLENGE_CONFIG.sqli.patterns;
-    const checks = [
-      (input: string) => input.includes(patterns[0]),
-      (input: string) => input.includes(patterns[1]) || input.includes(patterns[2]),
-      (input: string) => input.includes(patterns[3]) || input.includes(patterns[4])
-    ];
-    return (payload: string): boolean => ChallengeObfuscator.validateWithChecks(payload, checks);
+    return (payload: string): boolean => {
+      // Check if payload contains at least one SQL injection pattern
+      return patterns.some(pattern => payload.includes(pattern));
+    };
   })(),
 
   validateDeserialization: (() => {

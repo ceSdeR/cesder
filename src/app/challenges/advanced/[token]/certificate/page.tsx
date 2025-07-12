@@ -210,7 +210,8 @@ application of penetration testing methodologies.
 
   return (
     <div className="min-h-screen pt-20 cyber-grid">
-      <div className="max-w-4xl mx-auto px-4 py-12">
+      <div className="max-w-6xl mx-auto px-4 py-12 flex justify-center">
+        <div className="w-full max-w-4xl">
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-6xl font-bold text-green-400 neon-green mb-4">

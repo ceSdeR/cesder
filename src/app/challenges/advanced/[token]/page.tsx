@@ -88,7 +88,8 @@ export default function AdvancedChallenges() {
   if (!validToken) {
     return (
       <div className="min-h-screen pt-20 cyber-grid">
-        <div className="max-w-4xl mx-auto px-4 py-12">
+        <div className="max-w-6xl mx-auto px-4 py-12 flex justify-center">
+          <div className="w-full max-w-4xl">
           <div className="text-center">
             <h1 className="text-4xl font-bold text-red-400 neon-red mb-4">
               <span className="text-red-500">[</span>ACCESS DENIED<span className="text-red-500">]</span>
@@ -117,6 +118,7 @@ export default function AdvancedChallenges() {
               Return to Recruitment
             </button>
           </div>
+          </div>
         </div>
       </div>
     );
@@ -124,7 +126,8 @@ export default function AdvancedChallenges() {
 
   return (
     <div className="min-h-screen pt-20 cyber-grid">
-      <div className="max-w-6xl mx-auto px-4 py-12">
+      <div className="max-w-6xl mx-auto px-4 py-12 flex justify-center">
+        <div className="w-full max-w-5xl">
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-6xl font-bold text-green-400 neon-green mb-4">
@@ -353,6 +356,7 @@ export default function AdvancedChallenges() {
             </TerminalWindow>
           </div>
         )}
+        </div>
       </div>
     </div>
   );

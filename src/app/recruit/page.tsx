@@ -19,7 +19,8 @@ export default function Recruit() {
 
   return (
     <div className="min-h-screen pt-20 cyber-grid">
-      <div className="max-w-5xl mx-auto px-4 py-12" style={{marginLeft: '15%'}}>
+      <div className="max-w-6xl mx-auto px-4 py-12 flex justify-center">
+        <div className="w-full max-w-5xl">
         <div className="text-center mb-20 mt-16">
           <div className="flex flex-col items-center space-y-6 mb-8">
             <img
@@ -208,6 +209,7 @@ export default function Recruit() {
           <p className="mt-2">
             "            &quot;&quot;"
           </p>
+        </div>
         </div>
       </div>
     </div>

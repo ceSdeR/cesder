@@ -6,7 +6,8 @@ export default function Services() {
 
   return (
     <div className="min-h-screen pt-20 cyber-grid">
-      <div className="max-w-5xl mx-auto px-4 py-12" style={{marginLeft: '15%'}}>
+      <div className="max-w-6xl mx-auto px-4 py-12 flex justify-center">
+        <div className="w-full max-w-5xl">
         {/* Header */}
         <div className="text-center mb-20 mt-16">
           <div className="flex flex-col items-center space-y-6 mb-8">
@@ -102,6 +103,7 @@ export default function Services() {
               </div>
             </TerminalWindow>
           </div>
+        </div>
         </div>
       </div>
     </div>
