@@ -206,7 +206,7 @@ export default function Recruit() {
         <div className="text-center text-green-400/40 text-xs mt-8">
           <p>© 2024 RedSecAlliance. All rights reserved.</p>
           <p className="mt-2">
-            "            &quot;Hackeia ai porrão&quot;"
+            "            &quot;&quot;"
           </p>
         </div>
       </div>
