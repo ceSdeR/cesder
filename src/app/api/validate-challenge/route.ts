@@ -124,19 +124,22 @@ export async function POST(request: NextRequest) {
         break;
 
       case 'steganography':
-        // Simulated steganography challenge
-        const userProgress2 = saveProgress(userId, 'steganography', CHALLENGE_CONFIG.steganography.fragment(), 100);
+        // Validate that user cracked the MD5 hash correctly
+        if (payload && payload.toLowerCase() === 'security') {
+          const userProgress2 = saveProgress(userId, 'steganography', CHALLENGE_CONFIG.steganography.fragment(), 100);
 
-        return NextResponse.json({
-          success: true,
-          message: 'Mensagem oculta extraída da imagem!',
-          hashFragment: CHALLENGE_CONFIG.steganography.fragment(),
-          challengeId: 'steganography',
-          userId,
-          progress: userProgress2,
-          shouldCleanup: userProgress2.completedChallenges.length >= 5,
-          advancedPortalAccess: userProgress2.completedChallenges.length >= 5
-        });
+          return NextResponse.json({
+            success: true,
+            message: 'Hash MD5 quebrada com sucesso! A palavra era "security".',
+            hashFragment: CHALLENGE_CONFIG.steganography.fragment(),
+            challengeId: 'steganography',
+            userId,
+            progress: userProgress2,
+            shouldCleanup: userProgress2.completedChallenges.length >= 5,
+            advancedPortalAccess: userProgress2.completedChallenges.length >= 5
+          });
+        }
+        break;
 
       case 'hash_crack':
         if (VALIDATORS.validateHashCrack(payload)) {

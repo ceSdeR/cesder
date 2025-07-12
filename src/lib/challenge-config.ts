@@ -198,8 +198,9 @@ class SecureHashGenerator {
 
   // Generate steganography hash dynamically
   static generateStegoHash(): string {
-    const url = this.generateFinalUrl();
-    return crypto.createHash('sha256').update(url + this.MASTER_SEED).digest('hex');
+    // Return a crackable MD5 hash of the word 'security'
+    // This allows users to crack it using rainbow tables or brute force
+    return 'e91e6348157868de9dd8b25c81aebfb9';
   }
 }
 

@@ -29,14 +29,14 @@ export default function Home() {
             </div>
 
             <p className="text-lg md:text-xl lg:text-2xl text-red-400/80 terminal-text max-w-2xl mx-auto text-center">
-              Cibersegurança Elite & Testes de Penetração
+              Consultoria de Cibersegurança  & Testes de Invasão
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 max-w-4xl mx-auto justify-items-center">
               {/* Service Cards */}
               <div className="bg-black/50 border border-red-500/30 p-6 rounded-lg hover-glow group text-center w-full max-w-xs mx-auto">
                 <div className="text-red-500 text-3xl mb-4">🛡️</div>
-                <h3 className="text-lg font-semibold text-red-400 mb-3">Testes de Penetração</h3>
+                <h3 className="text-lg font-semibold text-red-400 mb-3">Testes de Invasão</h3>
                 <p className="text-red-400/70 text-sm leading-relaxed">
                   Avaliações avançadas de segurança para identificar vulnerabilidades antes dos atacantes.
                 </p>

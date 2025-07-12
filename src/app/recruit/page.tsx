@@ -66,7 +66,7 @@ export default function Recruit() {
                     <li>• Conhecimento do OWASP Top 10</li>
                     <li>• Experiência com sistemas Linux/Unix</li>
                     <li>• Habilidades de programação (Python, Bash, etc.)</li>
-                    <li>• Certificações de segurança preferenciais</li>
+                    
                   </ul>
 
                   <h3 className="text-green-400 font-semibold mt-8 text-base">Habilidades Desejadas:</h3>
@@ -111,7 +111,7 @@ export default function Recruit() {
                   <div className="mt-8 p-5 bg-yellow-500/20 border border-yellow-500/50 rounded-lg">
                     <div className="text-yellow-400 text-sm">
                       <span className="font-semibold">[DICA]</span> O teste real já começou.
-                      Procure mais profundamente nesta página...
+                      
                     </div>
                   </div>
                 </div>
