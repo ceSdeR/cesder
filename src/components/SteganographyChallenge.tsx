@@ -171,7 +171,7 @@ const SteganographyChallenge = () => {
         setSubmitResult('success');
         // Save progress to localStorage
         if (typeof window !== 'undefined') {
-          localStorage.setItem(`rsa_hash_part_5`, data.hashFragment);
+          localStorage.setItem(`rsa_hash_part_6`, data.hashFragment);
 
           const discovered = JSON.parse(localStorage.getItem('rsa_discovered_challenges') || '[]');
           if (!discovered.includes('Steganography Challenge')) {

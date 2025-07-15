@@ -36,7 +36,7 @@ export default function Contact() {
               Desafio completado: XSS Refletido
             </div>
             <div class="text-red-400/70 text-sm mt-1">
-              Progresso: ${result.progress.completedChallenges.length}/6 desafios
+              Progresso: ${result.progress.completedChallenges.length}/7 desafios
             </div>
             ${result.shouldCleanup ? '<div class="text-yellow-400 text-sm mt-2">🧹 Cache local limpo automaticamente</div>' : ''}
             ${result.advancedPortalAccess ? '<div class="text-blue-400 text-sm mt-2">🚀 Portal avançado desbloqueado!</div>' : ''}

@@ -103,10 +103,11 @@ class ProgressManager {
     // Also clear legacy keys
     const legacyKeys = [
       'rsa_hash_part_1',
-      'rsa_hash_part_2', 
+      'rsa_hash_part_2',
       'rsa_hash_part_3',
       'rsa_hash_part_4',
-      'rsa_hash_part_5'
+      'rsa_hash_part_5',
+      'rsa_hash_part_6'
     ];
     legacyKeys.forEach(key => {
       localStorage.removeItem(key);
@@ -213,7 +214,7 @@ class ProgressManager {
   // Check if user has advanced portal access
   hasAdvancedAccess(): boolean {
     const completed = this.getCompletedChallenges();
-    return completed.length >= 5 || !!this.getAccessToken();
+    return completed.length >= 6 || !!this.getAccessToken();
   }
 
   // Get advanced portal URL

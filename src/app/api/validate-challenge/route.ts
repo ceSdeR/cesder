@@ -68,8 +68,8 @@ export async function POST(request: NextRequest) {
             challengeId: 'xss',
             userId,
             progress: userProgress,
-            shouldCleanup: userProgress.completedChallenges.length >= 5,
-            advancedPortalAccess: userProgress.completedChallenges.length >= 5
+            shouldCleanup: userProgress.completedChallenges.length >= 6,
+            advancedPortalAccess: userProgress.completedChallenges.length >= 6
           });
         }
         break;
@@ -85,8 +85,8 @@ export async function POST(request: NextRequest) {
             challengeId: 'sqli',
             userId,
             progress: userProgress,
-            shouldCleanup: userProgress.completedChallenges.length >= 5,
-            advancedPortalAccess: userProgress.completedChallenges.length >= 5
+            shouldCleanup: userProgress.completedChallenges.length >= 6,
+            advancedPortalAccess: userProgress.completedChallenges.length >= 6
           });
         }
         break;
@@ -102,8 +102,8 @@ export async function POST(request: NextRequest) {
           challengeId: 'access_control',
           userId,
           progress: userProgress1,
-          shouldCleanup: userProgress1.completedChallenges.length >= 5,
-          advancedPortalAccess: userProgress1.completedChallenges.length >= 5
+          shouldCleanup: userProgress1.completedChallenges.length >= 6,
+          advancedPortalAccess: userProgress1.completedChallenges.length >= 6
         });
 
       case 'deserialization':
@@ -117,8 +117,8 @@ export async function POST(request: NextRequest) {
             challengeId: 'deserialization',
             userId,
             progress: userProgress,
-            shouldCleanup: userProgress.completedChallenges.length >= 5,
-            advancedPortalAccess: userProgress.completedChallenges.length >= 5
+            shouldCleanup: userProgress.completedChallenges.length >= 6,
+            advancedPortalAccess: userProgress.completedChallenges.length >= 6
           });
         }
         break;
@@ -135,8 +135,26 @@ export async function POST(request: NextRequest) {
             challengeId: 'steganography',
             userId,
             progress: userProgress2,
-            shouldCleanup: userProgress2.completedChallenges.length >= 5,
-            advancedPortalAccess: userProgress2.completedChallenges.length >= 5
+            shouldCleanup: userProgress2.completedChallenges.length >= 6,
+            advancedPortalAccess: userProgress2.completedChallenges.length >= 6
+          });
+        }
+        break;
+
+      case 'cookie_manipulation':
+        // Validate cookie manipulation challenge
+        if (VALIDATORS.validateCookieManipulation(payload)) {
+          const userProgress = saveProgress(userId, 'cookie_manipulation', CHALLENGE_CONFIG.cookieManipulation.fragment(), 100);
+
+          return NextResponse.json({
+            success: true,
+            message: 'Cookie manipulado com sucesso! Acesso de admin concedido.',
+            hashFragment: CHALLENGE_CONFIG.cookieManipulation.fragment(),
+            challengeId: 'cookie_manipulation',
+            userId,
+            progress: userProgress,
+            shouldCleanup: userProgress.completedChallenges.length >= 6,
+            advancedPortalAccess: userProgress.completedChallenges.length >= 6
           });
         }
         break;
@@ -192,8 +210,8 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({
         success: true,
         progress: userProgress,
-        shouldCleanup: userProgress.completedChallenges.length >= 5,
-        advancedPortalAccess: userProgress.completedChallenges.length >= 5
+        shouldCleanup: userProgress.completedChallenges.length >= 6,
+        advancedPortalAccess: userProgress.completedChallenges.length >= 6
       });
     } else {
       return NextResponse.json({
@@ -210,6 +228,7 @@ export async function GET(request: NextRequest) {
       'sqli',
       'access_control',
       'deserialization',
+      'cookie_manipulation',
       'steganography',
       'hash_crack'
     ]

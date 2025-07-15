@@ -36,15 +36,14 @@ export default function HiddenArea() {
         if (decodedData.role === Buffer.from('YWRtaW4=', 'base64').toString()) {
           setAccessGranted(true);
 
-          // Give fourth part of hash - only run on client side
-          if (typeof window !== 'undefined') {
-            const hashPart = Buffer.from('b3JkLg==', 'base64').toString();
-            localStorage.setItem('rsa_hash_part_4', hashPart);
+          // Validate challenge with backend
+          validateCookieChallenge(cookieData);
 
-            // Update discovered challenges
+          // Update discovered challenges - this is a separate cookie manipulation challenge
+          if (typeof window !== 'undefined') {
             const discovered = JSON.parse(localStorage.getItem('rsa_discovered_challenges') || '[]');
-            if (!discovered.includes('Insecure Deserialization Challenge')) {
-              discovered.push('Insecure Deserialization Challenge');
+            if (!discovered.includes('Cookie Manipulation Challenge')) {
+              discovered.push('Cookie Manipulation Challenge');
               localStorage.setItem('rsa_discovered_challenges', JSON.stringify(discovered));
             }
           }
@@ -52,6 +51,39 @@ export default function HiddenArea() {
       } catch {
         console.error('Invalid cookie format');
       }
+    }
+  };
+
+  const validateCookieChallenge = async (cookieData: string) => {
+    try {
+      const response = await fetch('/api/validate-challenge', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          challenge: 'cookie_manipulation',
+          payload: cookieData,
+          userId: localStorage.getItem('rsa_user_id')
+        }),
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        console.log('✅ Cookie manipulation challenge completed!');
+        console.log('Hash fragment:', result.hashFragment);
+
+        // Save the hash fragment as part 5
+        localStorage.setItem('rsa_hash_part_5', result.hashFragment);
+
+        // Cache the result using progress manager
+        if (typeof window !== 'undefined') {
+          const { progressManager } = await import('@/utils/progressManager');
+          progressManager.cacheResult(result);
+        }
+      }
+    } catch (error) {
+      console.error('Failed to validate cookie challenge:', error);
     }
   };
 

@@ -167,6 +167,7 @@ class SecureHashGenerator {
     sqli: 'sqli_challenge_seed',
     access: 'access_challenge_seed',
     deser: 'deser_challenge_seed',
+    cookie: 'cookie_challenge_seed',
     stego: 'stego_challenge_seed'
   };
 
@@ -182,7 +183,8 @@ class SecureHashGenerator {
       case 'sqli': return hash.substring(4, 8); // k7jp equivalent
       case 'access': return hash.substring(8, 12); // disc equivalent
       case 'deser': return hash.substring(12, 16); // ord. equivalent
-      case 'stego': return hash.substring(16, 20); // gg/ equivalent
+      case 'cookie': return hash.substring(16, 20); // cookie manipulation fragment
+      case 'stego': return hash.substring(20, 24); // gg/ equivalent
       default: return hash.substring(0, 4);
     }
   }
@@ -239,6 +241,12 @@ export const CHALLENGE_CONFIG = {
     fragment: () => SecureHashGenerator.generateFragment('deser'),
   },
 
+  // Cookie Manipulation Challenge
+  cookieManipulation: {
+    role: ChallengeObfuscator.generatePattern('cookie_role'),
+    fragment: () => SecureHashGenerator.generateFragment('cookie'),
+  },
+
   // Steganography Challenge
   steganography: {
     fragment: () => SecureHashGenerator.generateFragment('stego'),
@@ -256,6 +264,7 @@ export const CHALLENGE_CONFIG = {
     fragments: () => [
       SecureHashGenerator.generateFragment('access'),
       SecureHashGenerator.generateFragment('deser'),
+      SecureHashGenerator.generateFragment('cookie'),
       SecureHashGenerator.generateFragment('stego'),
       SecureHashGenerator.generateFragment('xss'),
       SecureHashGenerator.generateFragment('sqli'),
@@ -302,6 +311,18 @@ export const VALIDATORS = {
 
   validateDeserialization: (() => {
     const expectedRole = CHALLENGE_CONFIG.deserialization.role;
+    return (payload: string): boolean => {
+      try {
+        const decodedData = JSON.parse(atob(payload));
+        return decodedData.role === expectedRole;
+      } catch {
+        return false;
+      }
+    };
+  })(),
+
+  validateCookieManipulation: (() => {
+    const expectedRole = Buffer.from('YWRtaW4=', 'base64').toString(); // 'admin'
     return (payload: string): boolean => {
       try {
         const decodedData = JSON.parse(atob(payload));

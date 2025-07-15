@@ -36,6 +36,7 @@ export async function POST(request: NextRequest) {
           'SQLi',
           'Access Control',
           'Deserialization',
+          'Cookie Manipulation',
           'Steganography',
           'Hash Crack'
         ]

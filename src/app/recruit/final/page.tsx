@@ -19,7 +19,7 @@ export default function FinalChallenge() {
       const parts = [];
       const partsMap: {[key: number]: string} = {};
 
-      for (let i = 1; i <= 5; i++) {
+      for (let i = 1; i <= 6; i++) {
         const part = localStorage.getItem(`rsa_hash_part_${i}`);
         if (part) {
           parts.push(part);
@@ -29,7 +29,7 @@ export default function FinalChallenge() {
       setHashParts(parts);
       setHashPartsMap(partsMap);
 
-      if (parts.length === 5) {
+      if (parts.length === 6) {
         const combined = parts.join('');
         setFullHash(combined);
       }
@@ -203,6 +203,7 @@ export default function FinalChallenge() {
                       <li>• SQL Injection</li>
                       <li>• Controle de Acesso Quebrado</li>
                       <li>• Deserialização Insegura</li>
+                      <li>• Manipulação de Cookie</li>
                       <li>• Esteganografia & Forense Digital</li>
                       <li>• Quebra de Hash Criptográfico</li>
                     </ul>
@@ -235,7 +236,7 @@ export default function FinalChallenge() {
         )}
 
         {/* Instructions */}
-        {hashParts.length < 5 && (
+        {hashParts.length < 6 && (
           <div className="mb-8">
             <TerminalWindow title="instructions.txt">
               <div className="p-6">
@@ -246,15 +247,16 @@ export default function FinalChallenge() {
                 <div className="space-y-4 text-sm text-green-400/80">
                   <p>
                     To access this final challenge, you must first complete all previous challenges
-                    and collect the 5 hash fragments:
+                    and collect the 6 hash fragments:
                   </p>
                   
                   <ul className="space-y-2 ml-4">
                     <li>1. XSS Challenge - Contact Form Vulnerability</li>
                     <li>2. SQL Injection - Admin Login Bypass</li>
                     <li>3. Broken Access Control - Secret File Access</li>
-                    <li>4. Insecure Deserialization - Cookie Manipulation</li>
-                    <li>5. Steganography - Hidden Message in Image</li>
+                    <li>4. Insecure Deserialization - Object Manipulation</li>
+                    <li>5. Cookie Manipulation - Session Hijacking</li>
+                    <li>6. Steganography - Hidden Message in Image</li>
                   </ul>
                   
                   

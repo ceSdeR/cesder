@@ -32,8 +32,8 @@ export default function ProgressTracker({ onProgressUpdate, showAdvancedPortalBu
       setProgress(synced);
       if (onProgressUpdate) onProgressUpdate(synced);
       
-      // Show cleanup message if 5+ challenges completed
-      if (synced.completedChallenges.length >= 5) {
+      // Show cleanup message if 6+ challenges completed
+      if (synced.completedChallenges.length >= 6) {
         setShowCleanupMessage(true);
         setTimeout(() => setShowCleanupMessage(false), 5000);
       }
@@ -53,7 +53,7 @@ export default function ProgressTracker({ onProgressUpdate, showAdvancedPortalBu
 
   const getCompletionPercentage = () => {
     if (!progress) return 0;
-    const totalChallenges = 6; // xss, sqli, access_control, deserialization, steganography, hash_crack
+    const totalChallenges = 7; // xss, sqli, access_control, deserialization, cookie_manipulation, steganography, hash_crack
     return Math.round((progress.completedChallenges.length / totalChallenges) * 100);
   };
 
@@ -166,7 +166,7 @@ export default function ProgressTracker({ onProgressUpdate, showAdvancedPortalBu
               </div>
 
               {/* Advanced Portal Access */}
-              {progress.completedChallenges.length >= 5 && showAdvancedPortalButton && (
+              {progress.completedChallenges.length >= 6 && showAdvancedPortalButton && (
                 <div className="mt-6 p-4 bg-blue-500/20 border border-blue-500/50 rounded">
                   <div className="text-blue-400 font-semibold mb-2">🚀 PORTAL AVANÇADO DESBLOQUEADO</div>
                   <div className="text-blue-400/90 text-sm mb-3">
